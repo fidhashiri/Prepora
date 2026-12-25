@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | PrepOra</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <main class="welcome-container">
+
+        <div class="logo">✦ PrepOra</div>
+
+        <p class="tagline">WELCOME TO YOUR STUDY SPACE</p>
+
+        <h1>
+            Hey, <span>{{ user.username }}</span>!
+        </h1>
+
+        <p class="description">
+            Your PrepOra account is ready.
+            Let's make every study day count.
+        </p>
+
+        <a href="{{ url_for('auth.logout') }}"
+           class="start-button">
+            Log out
+        </a>
+
+    </main>
+
+</body>
+</html>
