@@ -1,43 +1,53 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <title>PrepOra | Your Personal Study Space</title>
 
-    <title>PrepOra | Your Study Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
-<body>
+<body class="landing-page">
 
-    <main class="welcome-container">
+    <nav class="simple-nav">
+        <a href="/" class="brand">✳ PrepOra</a>
 
-        <div class="logo">✦ PrepOra</div>
+        <div>
+            <a href="{{ url_for('auth.login') }}" class="login-link">Log in</a>
+            <a href="{{ url_for('auth.register') }}" class="nav-button">Get started →</a>
+        </div>
+    </nav>
 
-        <p class="tagline">YOUR PERSONAL STUDY SPACE</p>
+    <main class="simple-hero">
+
+        <div class="hero-tag">
+            ✦ YOUR PERSONAL STUDY SPACE
+        </div>
 
         <h1>
             Make every<br>
             study day <span>count.</span>
         </h1>
 
-        <p class="description">
+        <p>
             Organize your exams, plan your study sessions
             and track your progress — all in one place.
         </p>
 
-        <a href="#" class="start-button">
-            Let's get started →
+        <a href="{{ url_for('auth.register') }}" class="main-button">
+            Let's get started <span>→</span>
         </a>
 
-        <p class="footer-text">
+        <div class="hero-footer">
             Plan better. Study smarter. Progress together.
-        </p>
+        </div>
+
+        <div class="hero-decoration">✳</div>
 
     </main>
 

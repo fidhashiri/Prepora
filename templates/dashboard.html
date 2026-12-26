@@ -1,43 +1,277 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
+{% block title %}Dashboard | PrepOra{% endblock %}
 
-    <meta charset="UTF-8">
+{% block content %}
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<!-- WELCOME -->
 
-    <title>Dashboard | PrepOra</title>
+<div class="welcome-section">
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-
-</head>
-
-<body>
-
-    <main class="welcome-container">
-
-        <div class="logo">✦ PrepOra</div>
-
-        <p class="tagline">WELCOME TO YOUR STUDY SPACE</p>
+    <div>
+        <p class="welcome-date">YOUR STUDY JOURNEY</p>
 
         <h1>
-            Hey, <span>{{ user.username }}</span>!
+            Hey, {{ user.username }}!
+            <span>✦</span>
         </h1>
 
-        <p class="description">
-            Your PrepOra account is ready.
-            Let's make every study day count.
+        <p class="welcome-subtitle">
+            Ready to make today count?
+            Let's get things done.
         </p>
+    </div>
 
-        <a href="{{ url_for('auth.logout') }}"
-           class="start-button">
-            Log out
-        </a>
+    <div class="welcome-decoration">
+        ✿
+    </div>
 
-    </main>
+</div>
 
-</body>
-</html>
+
+<!-- STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon pink">
+            <i data-lucide="calendar-days"></i>
+        </div>
+
+       <p>UPCOMING EXAMS</p>
+
+<h2>{{ upcoming_count }}</h2>
+
+<small>
+    {{ upcoming_count }} upcoming examinations
+</small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon purple">
+            <i data-lucide="book-open"></i>
+        </div>
+<p>MY SUBJECTS</p>
+
+<h2>{{ subject_count }}</h2>
+
+<small>Subjects in your exam schedule</small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon rose">
+            <i data-lucide="flame"></i>
+        </div>
+
+        <p>STUDY STREAK</p>
+
+        <h2>0 days</h2>
+
+        <small>Start your first study session</small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon plum">
+            <i data-lucide="zap"></i>
+        </div>
+
+        <p>TOTAL XP</p>
+
+        <h2>0 XP</h2>
+
+        <small>Earn XP as you study</small>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN DASHBOARD GRID -->
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-panel countdown-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <p class="panel-label">YOUR NEXT MILESTONE</p>
+
+                <h2>Exam countdown</h2>
+            </div>
+
+            <i data-lucide="hourglass"></i>
+
+        </div>
+{% if next_exam %}
+
+<div class="empty-state">
+
+    <div class="empty-icon">
+        <i data-lucide="calendar-days"></i>
+    </div>
+
+    <h3>{{ next_exam.exam_name }}</h3>
+
+    <p>{{ next_exam.subject }}</p>
+
+    <h2>
+        {% if next_exam.days_left == 0 %}
+            Today!
+        {% elif next_exam.days_left == 1 %}
+            1 day remaining
+        {% else %}
+            {{ next_exam.days_left }} days remaining
+        {% endif %}
+    </h2>
+
+    <p>
+        {{ next_exam.exam_date.strftime('%d %B %Y') }}
+    </p>
+
+    {% if next_exam.exam_time %}
+        <p>{{ next_exam.exam_time.strftime('%I:%M %p') }}</p>
+    {% endif %}
+
+    <p>Priority: {{ next_exam.priority }}</p>
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+
+    <div class="empty-icon">
+        <i data-lucide="calendar-plus"></i>
+    </div>
+
+    <h3>No upcoming exams</h3>
+
+    <p>
+        Add your upcoming examinations
+        and let PrepOra count down the days.
+    </p>
+
+</div>
+
+{% endif %}
+</div>
+    <div class="dashboard-panel progress-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <p class="panel-label">YOUR JOURNEY</p>
+
+                <h2>Preparation progress</h2>
+            </div>
+
+            <i data-lucide="chart-no-axes-combined"></i>
+
+        </div>
+
+        <div class="progress-empty">
+
+            <div class="progress-circle">
+                <span>0%</span>
+            </div>
+
+            <p>Your preparation journey starts today.</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- TODAY'S TASKS -->
+
+    <div class="dashboard-panel tasks-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <p class="panel-label">STAY ON TRACK</p>
+
+                <h2>Today's focus</h2>
+            </div>
+
+            <i data-lucide="list-checks"></i>
+
+        </div>
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i data-lucide="notebook-pen"></i>
+            </div>
+
+            <h3>Your task list is empty</h3>
+
+            <p>
+                Your daily study tasks will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="dashboard-panel quick-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <p class="panel-label">GET STARTED</p>
+
+                <h2>Quick actions</h2>
+            </div>
+
+            <i data-lucide="sparkles"></i>
+
+        </div>
+
+        <div class="quick-actions">
+
+            <div class="quick-action">
+                <i data-lucide="calendar-plus"></i>
+                <span>Add an exam</span>
+            </div>
+
+            <div class="quick-action">
+                <i data-lucide="book-plus"></i>
+                <span>Add a subject</span>
+            </div>
+
+            <div class="quick-action">
+                <i data-lucide="clipboard-list"></i>
+                <span>Create a task</span>
+            </div>
+
+            <div class="quick-action">
+                <i data-lucide="timer"></i>
+                <span>Start focusing</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="dashboard-footer">
+    Made for your study era. ✦
+</div>
+
+{% endblock %}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}PrepOra{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body class="app-body">
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="sidebar-logo">
+                ✦ PrepOra<span>.</span>
+            </a>
+
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="nav-link active">
+                    <i data-lucide="layout-dashboard"></i>
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('exams.exam_list') }}" class="nav-link">
+    <i data-lucide="calendar-days"></i>
+    My Exams
+</a>
+
+                <a href="#" class="nav-link disabled-link">
+                    <i data-lucide="book-open"></i>
+                    Subjects
+                </a>
+
+                <a href="#" class="nav-link disabled-link">
+                    <i data-lucide="list-checks"></i>
+                    Study Planner
+                </a>
+
+                <a href="#" class="nav-link disabled-link">
+                    <i data-lucide="calendar"></i>
+                    Calendar
+                </a>
+                
+
+                <p class="sidebar-label">PRODUCTIVITY</p>
+
+                <a href="#" class="nav-link disabled-link">
+                    <i data-lucide="timer"></i>
+                    Focus Room
+                </a>
+
+                <a href="#" class="nav-link disabled-link">
+                    <i data-lucide="refresh-cw"></i>
+                    Revision Center
+                </a>
+
+                <a href="#" class="nav-link disabled-link">
+                    <i data-lucide="chart-no-axes-column-increasing"></i>
+                    Analytics
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-profile">
+
+                    <div class="profile-avatar">
+                        {{ current_user.username[0]|upper }}
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>{{ current_user.username }}</strong>
+                        <small>Student account</small>
+                    </div>
+
+                </div>
+
+                <a href="{{ url_for('auth.logout') }}"
+                   class="logout-link">
+                    <i data-lucide="log-out"></i>
+                    Log out
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-area">
+
+            <header class="topbar">
+
+                <div>
+                    <span class="topbar-caption">
+                        YOUR PERSONAL STUDY SPACE
+                    </span>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button"
+                            id="themeToggle"
+                            title="Toggle dark mode">
+                        <i data-lucide="moon"></i>
+                    </button>
+
+                    <div class="topbar-avatar">
+                        {{ current_user.username[0]|upper }}
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="page-content">
+
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
